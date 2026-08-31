@@ -1,0 +1,17 @@
+# Dependencies & System
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Logs & Temporary Files
+*.log
+.gemini/
+scratch/
+
+# IDE & Editor configs
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln

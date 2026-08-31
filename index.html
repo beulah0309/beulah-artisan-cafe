@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beulah Artisan Café & Roastery | AI Sommelier & Express Ordering</title>
+  <meta name="description" content="Order handcrafted single-origin coffee, nitro cold brews, ceremonial matcha, and warm artisanal pastries online. Features live coffee customizer, Barista Bella AI chatbot, and nutritional document analyzer." />
+  <meta name="theme-color" content="#190F0A" />
+
+  <!-- Open Graph / Meta -->
+  <meta property="og:title" content="Beulah Artisan Café & Roastery" />
+  <meta property="og:description" content="Handcrafted Brews, Warm Moments & Artisanal Pastries. Customize your drink, chat with our AI Barista, and order online." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/ai-tools.css" />
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Shared Modal & Drawer Backdrop -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+
+  <!-- =========================================================================
+       1. NAVIGATION & HEADER
+       ========================================================================= -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      <!-- Brand Logo -->
+      <a href="#home" class="brand-logo" id="header-brand-logo" aria-label="Beulah Artisan Café Home">
+        <div class="brand-icon-wrapper">
+          <span style="font-size: 1.35rem;">☕</span>
+        </div>
+        <div>
+          <div class="brand-name">Beulah<span>.</span></div>
+          <span class="brand-tagline-sub">Artisan Roastery</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="#menu" class="nav-link active">Menu & Order</a></li>
+          <li><a href="#featured" class="nav-link">Specials</a></li>
+          <li><a href="javascript:void(0)" class="nav-link btn-open-doc-analyzer">📄 Doc Analyzer</a></li>
+          <li><a href="javascript:void(0)" class="nav-link btn-open-test-runner">🧪 Test Suite</a></li>
+          <li><a href="#ambiance" class="nav-link">Our Space</a></li>
+          <li><a href="#location" class="nav-link">Hours & Location</a></li>
+        </ul>
+      </nav>
+
+      <!-- Action Utilities -->
+      <div class="header-actions">
+        <!-- AI Barista Quick Launch -->
+        <button type="button" class="btn-header-icon" id="btn-header-ai-chat" title="Chat with Barista Bella AI" aria-label="Chat with Barista Bella AI" onclick="window.beulahApp.chatbot.toggle()">
+          🤖
+        </button>
+
+        <!-- Favorites Button -->
+        <button type="button" class="btn-header-icon" id="btn-header-favorites" title="Saved Favorites" aria-label="View Saved Favorites">
+          ❤️
+          <span class="badge-count" id="header-favorites-count" style="display: none;">0</span>
+        </button>
+
+        <!-- Loyalty Points Badge -->
+        <button type="button" class="loyalty-badge-btn" id="btn-header-rewards" title="View Loyalty Rewards" aria-label="View Loyalty Rewards">
+          <span id="header-loyalty-pts">⭐ 185 pts</span>
+        </button>
+
+        <!-- Cart Trigger Button -->
+        <button type="button" class="cart-btn-main open-cart-btn" id="header-cart-btn" aria-label="Open Shopping Cart">
+          <span>🛍️</span>
+          <span>Cart</span>
+          <span class="badge-count" id="header-cart-count" style="display: none;">0</span>
+        </button>
+
+        <!-- Mobile Menu Hamburger -->
+        <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation menu">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================================
+         2. HERO SECTION
+         ========================================================================= -->
+    <section class="hero-section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-text-content">
+          <!-- Live Store Status -->
+          <div class="store-live-pill">
+            <span class="live-dot"></span>
+            <span>Open Now until 8:30 PM • Avg Pickup 6–10 min</span>
+          </div>
+
+          <h1 class="hero-title">
+            Artisanal Roasts, <br />
+            <span class="text-caramel">Crafted</span> for Your Day.
+          </h1>
+
+          <p class="hero-description" id="hero-greeting-text">
+            Hand-pulled single-origin espresso, nitrogenated cold brews, and warm French-laminated pastries. Order ahead for express counter pickup with zero wait.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#menu" class="btn-primary">
+              <span>☕ Order for Express Pickup</span>
+            </a>
+            <button type="button" class="btn-secondary" onclick="window.beulahApp.chatbot.open()">
+              <span>🤖 Chat with Barista Bella AI</span>
+            </button>
+          </div>
+
+          <div class="hero-stats-row">
+            <div class="stat-item">
+              <h4>4.9 ★</h4>
+              <p>1,240+ Local Reviews</p>
+            </div>
+            <div class="stat-item">
+              <h4>100%</h4>
+              <p>Direct-Trade Single Origin</p>
+            </div>
+            <div class="stat-item">
+              <h4>8 min</h4>
+              <p>Average Ready Time</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-card">
+          <div class="hero-image-frame">
+            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=1000&q=80" alt="Handcrafted Honey Lavender Latte with intricate latte art" />
+          </div>
+
+          <!-- Floating Badges -->
+          <div class="hero-floating-badge badge-top-right">
+            <div class="badge-icon-box">🏆</div>
+            <div class="badge-text-box">
+              <h5>Best Café 2026</h5>
+              <p>Seattle Roasters Guild</p>
+            </div>
+          </div>
+
+          <div class="hero-floating-badge badge-bottom-left">
+            <div class="badge-icon-box">🤖</div>
+            <div class="badge-text-box">
+              <h5>AI Sommelier Ready</h5>
+              <p>Gemini & Local NLP Engine</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         3. FEATURED / POPULAR SPECIALS CAROUSEL
+         ========================================================================= -->
+    <section class="section featured-section" id="featured">
+      <div class="container">
+        <div class="section-title-wrap">
+          <span class="badge-tag">Curated Selections</span>
+          <h2 class="section-title">Popular & Seasonal Highlights</h2>
+          <p class="section-subtitle">Our master baristas' most celebrated recipes, hand-crafted with seasonal micro-lot beans.</p>
+        </div>
+
+        <div class="carousel-container">
+          <div class="carousel-track" id="featured-carousel-track">
+            <!-- Populated via JavaScript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4. MENU EXPLORATION & ORDERING SECTION
+         ========================================================================= -->
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-title-wrap">
+          <span class="badge-tag">Handcrafted Menu</span>
+          <h2 class="section-title">Explore Our Full Offerings</h2>
+          <p class="section-subtitle">Customize every drink to your exact taste: size, milk upcharges, sweetness level, extra espresso, and cold foams.</p>
+        </div>
+
+        <!-- Menu Controls: Search, Dietary Filters & Categories -->
+        <div class="menu-controls-wrapper">
+          <div class="search-filter-bar">
+            <!-- Live Search Input -->
+            <div class="search-input-wrap">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="menu-search-input" class="menu-search-input" placeholder="Search coffees, matcha, pastries, notes..." aria-label="Search menu items" />
+              <span class="search-shortcut-hint">Press /</span>
+            </div>
+
+            <!-- Dietary Filter Pills -->
+            <div class="dietary-tags-list" id="dietary-tags-container">
+              <!-- Populated via JavaScript -->
+            </div>
+          </div>
+
+          <!-- Category Switcher Tabs -->
+          <div class="category-tabs-bar" id="category-tabs-container">
+            <!-- Populated via JavaScript -->
+          </div>
+        </div>
+
+        <!-- Menu Grid -->
+        <div class="menu-items-grid" id="menu-grid-items">
+          <!-- Populated via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         5. AMBIANCE & LOCATION SECTION
+         ========================================================================= -->
+    <section class="section ambiance-section" id="ambiance">
+      <div class="container">
+        <div class="section-title-wrap">
+          <span class="badge-tag">The Roastery Experience</span>
+          <h2 class="section-title">Our Warm & Inviting Space</h2>
+          <p class="section-subtitle">Designed for quiet mornings, focused remote work, and soulful coffee conversations.</p>
+        </div>
+
+        <!-- Photo Gallery -->
+        <div class="ambiance-grid" id="ambiance-gallery-grid">
+          <!-- Populated via JavaScript -->
+        </div>
+
+        <!-- Store Details, Hours & Location Grid -->
+        <div class="store-details-card" id="location">
+          <div>
+            <span class="badge-tag" style="margin-bottom: 0.5rem;">Visit Us</span>
+            <h3 style="font-size: 1.6rem; margin-bottom: 0.75rem;">Seattle Roastery & Espresso Bar</h3>
+            <p style="margin-bottom: 1.25rem;">1420 Artisan Way, Roastery Row, Seattle, WA 98101</p>
+
+            <div style="display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.9rem; color: var(--color-text-muted);">
+              <div>📞 <strong>Phone:</strong> (206) 555-CAFE</div>
+              <div>✉️ <strong>Email:</strong> hello@beulahcafe.com</div>
+              <div>⚡ <strong>High-Speed Wi-Fi:</strong> Gigabit Fiber (450 Mbps)</div>
+              <div>🐾 <strong>Pet Policy:</strong> Heated Garden Patio is dog-friendly!</div>
+            </div>
+          </div>
+
+          <div>
+            <h4 style="font-size: 1.2rem; margin-bottom: 1rem; color: var(--color-espresso-950);">Operating Hours</h4>
+            <div class="hours-list-item">
+              <span style="font-weight: 600;">Monday – Friday</span>
+              <span style="color: var(--color-caramel-500); font-weight: 700;">6:30 AM – 8:30 PM</span>
+            </div>
+            <div class="hours-list-item">
+              <span style="font-weight: 600;">Saturday</span>
+              <span style="color: var(--color-caramel-500); font-weight: 700;">7:00 AM – 9:00 PM</span>
+            </div>
+            <div class="hours-list-item">
+              <span style="font-weight: 600;">Sunday</span>
+              <span style="color: var(--color-caramel-500); font-weight: 700;">7:30 AM – 7:00 PM</span>
+            </div>
+
+            <div style="margin-top: 1.5rem; background: var(--color-cream-100); padding: 0.85rem; border-radius: var(--radius-md); font-size: 0.82rem; color: var(--color-espresso-900);">
+              💡 <strong>Express Counter Pickup:</strong> Park in any designated 10-minute curbside stall for instant handoff.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         6. TESTIMONIALS & COMMUNITY STORIES
+         ========================================================================= -->
+    <section class="section testimonials-section" id="reviews">
+      <div class="container">
+        <div class="section-title-wrap">
+          <span class="badge-tag">Community Love</span>
+          <h2 class="section-title">What Our Guests Say</h2>
+          <p class="section-subtitle">Over 1,200 five-star reviews from Seattle coffee lovers and travelers alike.</p>
+        </div>
+
+        <div class="testimonials-grid" id="testimonials-grid">
+          <!-- Populated via JavaScript -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       7. FOOTER
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-logo" style="margin-bottom: 1rem;">
+            <div class="brand-icon-wrapper">
+              <span style="font-size: 1.35rem;">☕</span>
+            </div>
+            <div class="brand-name" style="color: #FFFFFF;">Beulah<span>.</span></div>
+          </div>
+          <p style="color: var(--color-cream-300); font-size: 0.9rem; max-width: 320px;">
+            Handcrafted brews, warm moments, and artisanal pastries roasted fresh in Seattle, WA.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="#menu">Full Order Menu</a></li>
+            <li><a href="#featured">Seasonal Roasts</a></li>
+            <li><a href="javascript:void(0)" class="btn-open-doc-analyzer">📄 Document Analyzer</a></li>
+            <li><a href="javascript:void(0)" class="btn-open-test-runner">🧪 Run System Test Suite</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>AI & Tools</h4>
+          <ul class="footer-links">
+            <li><a href="javascript:void(0)" onclick="window.beulahApp.chatbot.open()">🤖 Barista Bella AI</a></li>
+            <li><a href="javascript:void(0)" id="btn-ai-settings">⚙️ AI LLM Configuration</a></li>
+            <li><a href="javascript:void(0)" onclick="window.beulahApp.openRewardsDrawer()">Loyalty Points Tracker</a></li>
+            <li><a href="javascript:void(0)" onclick="window.beulahApp.openFavoritesDrawer()">Saved Favorite Drinks</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Stay Connected</h4>
+          <p style="font-size: 0.85rem; color: var(--color-cream-300); margin-bottom: 0.75rem;">
+            Subscribe to receive secret seasonal drops and member-only double point days.
+          </p>
+          <div style="display: flex; gap: 0.5rem;">
+            <input type="email" placeholder="Enter your email" style="padding: 0.6rem 0.9rem; border-radius: var(--radius-pill); border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; font-size: 0.85rem; width: 100%;" />
+            <button type="button" class="btn-primary" style="padding: 0.6rem 1.1rem; font-size: 0.85rem;" onclick="window.beulahApp.initToastManager(); window.emitter?.emit('toast:show', {message: 'Welcome to the Beulah Coffee Club! ☕', icon: '🎉'})">Join</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Beulah Artisan Café & Roastery. All rights reserved. (W3C HTML5 & ES2024).</div>
+        <div>
+          <a href="docs/PROJECT_DOCUMENTATION.md" style="text-decoration: underline; margin-right: 1rem;">Project Docs</a>
+          <a href="docs/TECH_STACK.md" style="text-decoration: underline; margin-right: 1rem;">Tech Stack</a>
+          <a href="docs/TEST_REPORT.md" style="text-decoration: underline;">Test Report</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       8. DRINK CUSTOMIZATION MODAL (CORE FEATURE)
+       ========================================================================= -->
+  <div id="customizer-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-drink-title">
+    <div class="customizer-modal-window">
+      <!-- Left Visual Preview Pane -->
+      <div class="customizer-preview-pane">
+        <div class="preview-img-wrapper">
+          <img src="" alt="Customizing Drink" />
+          <div class="preview-temp-badge">☕ Steaming Hot</div>
+        </div>
+        <h3 class="preview-drink-title" id="modal-drink-title">Drink Name</h3>
+        <p class="preview-roast-notes">Roast Profile Notes</p>
+
+        <div class="preview-live-summary-box">
+          <div class="preview-summary-title">Live Selections</div>
+          <div class="preview-summary-tags">
+            <!-- Dynamic tags -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Form Controls Pane -->
+      <div class="customizer-form-pane">
+        <div class="customizer-header">
+          <h3>Customize Your Order</h3>
+          <button type="button" class="modal-close-btn" aria-label="Close Customizer">✕</button>
+        </div>
+
+        <div class="customizer-body-scroll">
+          <!-- 1. Size Selection -->
+          <div>
+            <div class="option-group-title">
+              <span>1. Choose Size</span>
+              <span class="group-note">Includes base price</span>
+            </div>
+            <div class="size-options-grid" id="customizer-sizes-container">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- 2. Temperature -->
+          <div>
+            <div class="option-group-title">
+              <span>2. Temperature</span>
+            </div>
+            <div class="temp-toggle-grid" id="customizer-temp-container">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- 3. Milk Choice -->
+          <div>
+            <div class="option-group-title">
+              <span>3. Milk Selection</span>
+              <span class="group-note">Plant milks & whole</span>
+            </div>
+            <div class="milk-chips-grid" id="customizer-milk-container">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- 4. Espresso Strength -->
+          <div>
+            <div class="option-group-title">
+              <span>4. Espresso Extractions</span>
+              <span class="group-note">Single-origin beans</span>
+            </div>
+            <div class="milk-chips-grid" id="customizer-espresso-container">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- 5. Sweetness Level -->
+          <div>
+            <div class="option-group-title">
+              <span>5. Sweetness</span>
+              <span id="customizer-sweetness-label" class="sweetness-label-live">50% Sweetness</span>
+            </div>
+            <div class="sweetness-control-wrap">
+              <input type="range" min="0" max="100" step="25" value="50" id="customizer-sweetness-slider" class="sweetness-slider-input" aria-label="Sweetness percentage" />
+              <div class="sweetness-ticks">
+                <span>0% (Pure)</span>
+                <span>25%</span>
+                <span>50%</span>
+                <span>75%</span>
+                <span>100%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Flavored Syrups -->
+          <div>
+            <div class="option-group-title">
+              <span>6. House Syrups</span>
+            </div>
+            <select id="customizer-syrup-select" class="form-input-text" style="background: #fff; cursor: pointer;">
+              <!-- Rendered via JS -->
+            </select>
+          </div>
+
+          <!-- 7. Toppings & Cold Foams -->
+          <div>
+            <div class="option-group-title">
+              <span>7. Foams & Toppings</span>
+              <span class="group-note">Select multiple</span>
+            </div>
+            <div class="toppings-checkboxes-grid" id="customizer-toppings-container">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- 8. Barista Special Instructions -->
+          <div>
+            <div class="option-group-title">
+              <span>8. Barista Note</span>
+            </div>
+            <textarea id="customizer-notes-input" class="special-notes-input" placeholder="e.g. Extra hot please, in a ceramic mug, separate cup of ice..."></textarea>
+          </div>
+        </div>
+
+        <!-- Sticky Modal Footer -->
+        <div class="customizer-footer">
+          <div class="quantity-stepper">
+            <button type="button" class="stepper-btn" id="customizer-qty-dec">−</button>
+            <span class="stepper-value" id="customizer-qty-value">1</span>
+            <button type="button" class="stepper-btn" id="customizer-qty-inc">+</button>
+          </div>
+
+          <button type="button" class="btn-add-order-live" id="customizer-submit-btn">
+            <span>Add to Order</span>
+            <span>$0.00</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       9. SLIDE-OUT CART DRAWER
+       ========================================================================= -->
+  <div id="cart-drawer" class="cart-drawer-window" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <div class="drawer-header">
+      <div class="drawer-title-box">
+        <span>🛍️</span>
+        <h3 id="cart-title">Your Order</h3>
+      </div>
+      <button type="button" class="modal-close-btn close-cart-btn" aria-label="Close Cart">✕</button>
+    </div>
+
+    <div class="drawer-scroll-body">
+      <!-- Empty Cart State -->
+      <div id="cart-empty-state" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4rem 1rem; text-align: center;">
+        <div style="font-size: 3.5rem; margin-bottom: 1rem;">☕</div>
+        <h4 style="font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--color-espresso-950);">Your bag is empty</h4>
+        <p style="font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: 1.5rem;">Explore our single-origin coffees and freshly baked pastries to start an order.</p>
+        <button type="button" class="btn-primary close-cart-btn">Explore Menu</button>
+      </div>
+
+      <!-- Itemized Cart Items List -->
+      <div id="cart-items-list" style="display: flex; flex-direction: column; gap: 1rem;">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Express Bakery Upsells -->
+      <div class="cart-upsells-box">
+        <div class="upsell-header">🥐 Fresh Pastry Pairings</div>
+        <div id="cart-upsells-list">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+
+      <!-- Tip Selector -->
+      <div class="tip-selector-wrap">
+        <div class="option-group-title" style="margin-bottom: 0.25rem;">
+          <span>Barista Tip</span>
+          <span class="group-note">Supports our craft team</span>
+        </div>
+        <div class="tip-buttons-row">
+          <button type="button" class="tip-pill-btn" data-tip="0.15">15%</button>
+          <button type="button" class="tip-pill-btn selected" data-tip="0.18">18%</button>
+          <button type="button" class="tip-pill-btn" data-tip="0.20">20%</button>
+          <button type="button" class="tip-pill-btn" data-tip="0.00">None</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer Sticky Footer -->
+    <div class="drawer-footer" id="cart-drawer-footer">
+      <div class="price-summary-table">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="drawer-subtotal-val">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Estimated Tax (8.25%)</span>
+          <span id="drawer-tax-val">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Tip</span>
+          <span id="drawer-tip-val">$0.00</span>
+        </div>
+        <div class="summary-row total-row">
+          <span>Total</span>
+          <span id="drawer-total-val">$0.00</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-checkout-trigger" id="btn-drawer-checkout">
+        <span>Proceed to Checkout</span>
+        <span id="drawer-checkout-btn-total">$0.00</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       10. EXPRESS CHECKOUT MODAL
+       ========================================================================= -->
+  <div id="checkout-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+    <div class="checkout-modal-window">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-light); padding-bottom: 1rem;">
+        <h3 id="checkout-modal-title" style="font-size: 1.4rem; color: var(--color-espresso-950);">Express Checkout</h3>
+        <button type="button" class="modal-close-btn" aria-label="Close Checkout">✕</button>
+      </div>
+
+      <form id="checkout-form" style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <!-- 1. Contact Info -->
+        <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+          <div class="option-group-title">1. Guest / Contact Information</div>
+          <div class="form-field-group">
+            <label for="checkout-name" class="form-label">Full Name</label>
+            <input type="text" id="checkout-name" class="form-input-text" value="Sophia Sterling" required />
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+            <div class="form-field-group">
+              <label for="checkout-phone" class="form-label">Phone (for ready SMS)</label>
+              <input type="tel" id="checkout-phone" class="form-input-text" value="(206) 849-2910" required />
+            </div>
+            <div class="form-field-group">
+              <label for="checkout-email" class="form-label">Email Receipt</label>
+              <input type="email" id="checkout-email" class="form-input-text" value="sophia.sterling@example.com" required />
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Pickup Method & Time -->
+        <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+          <div class="option-group-title">2. Pickup Details</div>
+          <div class="pickup-type-cards">
+            <div class="pickup-type-card selected" data-type="Counter Express Pickup" onclick="document.querySelectorAll('.pickup-type-card').forEach(c=>c.classList.remove('selected')); this.classList.add('selected');">
+              <div class="pickup-card-title">⚡ In-Store Counter</div>
+              <div class="pickup-card-sub">Ready on express shelf</div>
+            </div>
+            <div class="pickup-type-card" data-type="Curbside Express Stall" onclick="document.querySelectorAll('.pickup-type-card').forEach(c=>c.classList.remove('selected')); this.classList.add('selected');">
+              <div class="pickup-card-title">🚗 Curbside Stall</div>
+              <div class="pickup-card-sub">We bring it to your car</div>
+            </div>
+          </div>
+
+          <div class="form-field-group" style="margin-top: 0.4rem;">
+            <label for="checkout-pickup-time" class="form-label">Pickup Timing</label>
+            <select id="checkout-pickup-time" class="form-input-text">
+              <option value="asap">Express ASAP (In 8–12 minutes)</option>
+              <option value="in 20 minutes">In 20 minutes</option>
+              <option value="in 30 minutes">In 30 minutes</option>
+              <option value="in 45 minutes">In 45 minutes</option>
+              <option value="in 1 hour">In 1 hour</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 3. Loyalty Reward Redemption -->
+        <div style="background: var(--color-cream-100); border-radius: var(--radius-md); padding: 1rem; display: flex; align-items: center; justify-content: space-between;">
+          <div>
+            <div style="font-weight: 700; font-size: 0.88rem; color: var(--color-espresso-950);">⭐ Redeem Loyalty Reward</div>
+            <div style="font-size: 0.78rem; color: var(--color-text-muted);" id="checkout-available-pts">185 pts available</div>
+          </div>
+          <button type="button" class="btn-secondary" id="btn-apply-points" style="padding: 0.4rem 0.85rem; font-size: 0.8rem;">
+            Use 100 pts (-$5.00)
+          </button>
+        </div>
+
+        <!-- 4. Payment Method -->
+        <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+          <div class="option-group-title">4. Payment Method</div>
+          <div class="payment-method-selector">
+            <div class="payment-chip selected" data-method="Apple Pay" onclick="document.querySelectorAll('.payment-chip').forEach(c=>c.classList.remove('selected')); this.classList.add('selected');">
+               Pay
+            </div>
+            <div class="payment-chip" data-method="Credit Card" onclick="document.querySelectorAll('.payment-chip').forEach(c=>c.classList.remove('selected')); this.classList.add('selected');">
+              💳 Credit Card
+            </div>
+            <div class="payment-chip" data-method="Pay at Counter" onclick="document.querySelectorAll('.payment-chip').forEach(c=>c.classList.remove('selected')); this.classList.add('selected');">
+              🏪 In-Store
+            </div>
+          </div>
+        </div>
+
+        <!-- Final Checkout Summary -->
+        <div class="price-summary-table" style="background: var(--color-cream-50); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="checkout-subtotal">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Tax (8.25%)</span>
+            <span id="checkout-tax">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Tip</span>
+            <span id="checkout-tip">$0.00</span>
+          </div>
+          <div class="summary-row" id="checkout-discount-row" style="display: none; color: #10B981; font-weight: 700;">
+            <span>Loyalty Reward</span>
+            <span id="checkout-discount">-$5.00</span>
+          </div>
+          <div class="summary-row total-row">
+            <span>Grand Total</span>
+            <span id="checkout-total">$0.00</span>
+          </div>
+          <div style="font-size: 0.78rem; color: var(--color-caramel-500); font-weight: 700; text-align: right;" id="checkout-points-earn">
+            +0 pts to be earned ⭐
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="btn-place-order" style="width: 100%; padding: 1rem; font-size: 1.05rem;">
+          <span>Place Order & Pay</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       11. LIVE ORDER STATUS TRACKER MODAL
+       ========================================================================= -->
+  <div id="tracker-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tracker-title">
+    <div class="tracker-modal-window">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h3 id="tracker-title" style="font-size: 1.3rem; color: var(--color-espresso-950);">Live Order Tracker</h3>
+        <button type="button" class="modal-close-btn" aria-label="Close Tracker">✕</button>
+      </div>
+
+      <div class="order-success-banner">
+        <div class="order-badge-id" id="tracker-order-id">#BEU-8492</div>
+        <h2 style="font-size: 1.5rem; color: var(--color-espresso-950);" id="tracker-status-text">Order Confirmed & Sent to Barista!</h2>
+        <div class="order-countdown-timer" id="tracker-countdown-val">08:00</div>
+        <p style="font-size: 0.85rem; color: var(--color-text-muted);" id="tracker-pickup-info">Counter Express Pickup • Ready in 8–12 minutes</p>
+      </div>
+
+      <!-- 4-Stage Progress Tracker -->
+      <div class="order-steps-container">
+        <div class="order-steps-bar">
+          <div class="order-step-node active" id="step-node-0">
+            <div class="step-circle">📋</div>
+            <div class="step-label">Received</div>
+            <div class="step-time-est">0 min</div>
+          </div>
+          <div class="order-step-node" id="step-node-1">
+            <div class="step-circle">☕</div>
+            <div class="step-label">Extraction</div>
+            <div class="step-time-est">3 min</div>
+          </div>
+          <div class="order-step-node" id="step-node-2">
+            <div class="step-circle">✨</div>
+            <div class="step-label">Steaming</div>
+            <div class="step-time-est">6 min</div>
+          </div>
+          <div class="order-step-node" id="step-node-3">
+            <div class="step-circle">🎉</div>
+            <div class="step-label">Ready!</div>
+            <div class="step-time-est">Express Shelf</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barcode / QR Pick up Pass -->
+      <div class="order-barcode-box">
+        <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: var(--color-text-muted);">
+          Digital Express Pickup Pass
+        </div>
+        <div class="barcode-svg-wrap">
+          <!-- Scalable Barcode simulation -->
+          <svg width="240" height="48" viewBox="0 0 240 48" fill="currentColor" style="color: var(--color-espresso-950);">
+            <rect x="0" y="0" width="3" height="48"/>
+            <rect x="6" y="0" width="6" height="48"/>
+            <rect x="16" y="0" width="2" height="48"/>
+            <rect x="22" y="0" width="8" height="48"/>
+            <rect x="34" y="0" width="4" height="48"/>
+            <rect x="42" y="0" width="2" height="48"/>
+            <rect x="48" y="0" width="7" height="48"/>
+            <rect x="60" y="0" width="3" height="48"/>
+            <rect x="68" y="0" width="5" height="48"/>
+            <rect x="78" y="0" width="8" height="48"/>
+            <rect x="90" y="0" width="2" height="48"/>
+            <rect x="96" y="0" width="6" height="48"/>
+            <rect x="106" y="0" width="4" height="48"/>
+            <rect x="114" y="0" width="9" height="48"/>
+            <rect x="128" y="0" width="3" height="48"/>
+            <rect x="135" y="0" width="6" height="48"/>
+            <rect x="146" y="0" width="2" height="48"/>
+            <rect x="152" y="0" width="7" height="48"/>
+            <rect x="164" y="0" width="5" height="48"/>
+            <rect x="174" y="0" width="3" height="48"/>
+            <rect x="182" y="0" width="8" height="48"/>
+            <rect x="194" y="0" width="2" height="48"/>
+            <rect x="200" y="0" width="6" height="48"/>
+            <rect x="210" y="0" width="4" height="48"/>
+            <rect x="218" y="0" width="8" height="48"/>
+            <rect x="230" y="0" width="3" height="48"/>
+            <rect x="236" y="0" width="4" height="48"/>
+          </svg>
+        </div>
+        <div style="font-size: 0.75rem; color: var(--color-text-muted);" id="tracker-customer-info">Order for: Sophia Sterling</div>
+      </div>
+
+      <!-- Itemized Receipt Summary -->
+      <div>
+        <div style="font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--color-espresso-950);">Itemized Receipt</div>
+        <div id="tracker-receipt-items">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <button type="button" class="btn-secondary" id="btn-simulate-next-step" style="flex: 1; font-size: 0.85rem;">
+          ⚡ Simulate Barista Progress
+        </button>
+        <button type="button" class="btn-dark" id="btn-tracker-reorder" style="flex: 1; font-size: 0.85rem;">
+          🔁 Reorder in 1-Click
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       12. LOYALTY REWARDS & USER PROFILE DRAWER
+       ========================================================================= -->
+  <div id="rewards-drawer" class="rewards-drawer-window" role="dialog" aria-modal="true" aria-labelledby="rewards-drawer-title">
+    <div class="drawer-header">
+      <div class="drawer-title-box">
+        <span>⭐</span>
+        <h3 id="rewards-drawer-title">Loyalty Rewards</h3>
+      </div>
+      <button type="button" class="modal-close-btn" aria-label="Close Rewards">✕</button>
+    </div>
+
+    <div class="drawer-scroll-body">
+      <!-- Gold Member Loyalty Card -->
+      <div class="loyalty-card-gold">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-honey);">Gold Tier Member</span>
+          <span style="font-size: 0.75rem; color: var(--color-cream-300);">Member since '24</span>
+        </div>
+        <div class="loyalty-points-display" id="rewards-points-count">185</div>
+        <div style="font-size: 0.8rem; color: var(--color-cream-200);">Points balance (15 pts away from a Free Artisan Beverage!)</div>
+
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="rewards-progress-fill" style="width: 92%;"></div>
+        </div>
+      </div>
+
+      <!-- Member Perks -->
+      <div style="background: var(--color-cream-100); border-radius: var(--radius-md); padding: 1.15rem;">
+        <div class="upsell-header">✨ Your Gold Member Perks</div>
+        <ul style="font-size: 0.85rem; color: var(--color-text-muted); display: flex; flex-direction: column; gap: 0.4rem; list-style: inside;">
+          <li>Free plant milk & syrup size upgrades</li>
+          <li>10 loyalty points per $1.00 spent online</li>
+          <li>Redeem 100 points anytime for $5.00 OFF</li>
+          <li>Complimentary beverage on your birthday</li>
+        </ul>
+      </div>
+
+      <!-- Past Orders History -->
+      <div>
+        <div class="option-group-title">Recent Orders History</div>
+        <div id="rewards-past-orders-list">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       13. SAVED FAVORITES DRAWER
+       ========================================================================= -->
+  <div id="favorites-drawer" class="rewards-drawer-window" role="dialog" aria-modal="true" aria-labelledby="favorites-drawer-title">
+    <div class="drawer-header">
+      <div class="drawer-title-box">
+        <span>❤️</span>
+        <h3 id="favorites-drawer-title">Saved Favorites</h3>
+      </div>
+      <button type="button" class="modal-close-btn" aria-label="Close Favorites">✕</button>
+    </div>
+
+    <div class="drawer-scroll-body">
+      <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 1rem;">
+        Your saved signature drinks and customized orders ready for instant 1-click addition to your bag.
+      </p>
+      <div id="favorites-items-list">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       14. FLOATING AI BARISTA CHATBOT WIDGET
+       ========================================================================= -->
+  <div id="ai-chatbot-widget" class="ai-chatbot-widget">
+    <button type="button" id="ai-chatbot-trigger" class="ai-chatbot-trigger" aria-label="Open AI Barista Chat">
+      <span>🤖</span>
+      <span class="online-indicator"></span>
+    </button>
+
+    <div id="ai-chatbot-dialog" class="ai-chatbot-dialog" role="dialog" aria-modal="true" aria-labelledby="ai-chat-header-title">
+      <div class="chat-header">
+        <div class="chat-header-info">
+          <div class="chat-header-avatar">☕</div>
+          <div>
+            <h4 id="ai-chat-header-title" style="font-size: 0.95rem; color: #fff;">Barista Bella AI</h4>
+            <div style="font-size: 0.72rem; color: #10B981;">🟢 Master Sommelier Online</div>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" id="btn-close-chatbot" style="background: rgba(255,255,255,0.1); color: #fff;">✕</button>
+      </div>
+
+      <!-- Messages Container -->
+      <div id="ai-chat-messages" class="chat-messages-container">
+        <!-- Dynamically rendered -->
+      </div>
+
+      <!-- Quick Prompt Pills -->
+      <div class="chat-prompt-pills-bar">
+        <button type="button" class="ai-prompt-pill">Suggest sweet iced drink</button>
+        <button type="button" class="ai-prompt-pill">Pair pastry with latte</button>
+        <button type="button" class="ai-prompt-pill">Vegan & Dairy-Free</button>
+        <button type="button" class="ai-prompt-pill">High caffeine boost</button>
+      </div>
+
+      <!-- Input Bar -->
+      <div class="chat-input-row">
+        <input type="text" id="ai-chat-input" class="chat-input-text" placeholder="Ask Bella about roast notes, pairings..." aria-label="Type message to AI Barista" />
+        <button type="button" id="ai-chat-send" class="chat-send-btn" aria-label="Send message">➔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       15. DOCUMENT ANALYZER MODAL
+       ========================================================================= -->
+  <div id="doc-analyzer-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="doc-analyzer-title">
+    <div class="checkout-modal-window" style="max-width: 780px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-light); padding-bottom: 1rem;">
+        <div>
+          <span class="badge-tag" style="margin-bottom: 0.25rem;">Intelligence Tool</span>
+          <h3 id="doc-analyzer-title" style="font-size: 1.35rem; color: var(--color-espresso-950);">Nutritional & Origin Document Analyzer</h3>
+        </div>
+        <button type="button" class="modal-close-btn" aria-label="Close Document Analyzer">✕</button>
+      </div>
+
+      <!-- Drag & Drop Zone -->
+      <div id="doc-dropzone" class="doc-dropzone-area">
+        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📄</div>
+        <h4 style="font-size: 1.1rem; color: var(--color-espresso-950); margin-bottom: 0.25rem;">Drag & drop your Nutritional PDF, Bean Certificate, or Invoice</h4>
+        <p style="font-size: 0.85rem; color: var(--color-text-muted);">Supports PDF, TXT, JSON, and CSV files (100% Client-Side Private Analysis)</p>
+        <input type="file" id="doc-file-input" style="display: none;" accept=".pdf,.txt,.json,.csv,.doc" />
+      </div>
+
+      <!-- Sample Docs Pre-Loaders -->
+      <div>
+        <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--color-text-muted); text-align: center;">Or try a pre-loaded sample document:</div>
+        <div class="sample-docs-pills">
+          <button type="button" class="btn-secondary btn-load-sample-doc" data-sample="certificate" style="font-size: 0.78rem; padding: 0.35rem 0.75rem;">
+            📜 Ethiopian Yirgacheffe Certificate
+          </button>
+          <button type="button" class="btn-secondary btn-load-sample-doc" data-sample="nutritional" style="font-size: 0.78rem; padding: 0.35rem 0.75rem;">
+            🥗 Autumn Nutritional Manifest
+          </button>
+          <button type="button" class="btn-secondary btn-load-sample-doc" data-sample="invoice" style="font-size: 0.78rem; padding: 0.35rem 0.75rem;">
+            🧾 Roastery Green Bean Invoice
+          </button>
+        </div>
+      </div>
+
+      <!-- Structured Results -->
+      <div id="doc-results-container">
+        <!-- Rendered via JS -->
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 0.75rem; border-top: 1px solid var(--border-light); padding-top: 1rem;">
+        <button type="button" class="btn-primary" id="btn-export-analysis">
+          <span>💾 Export Structured JSON Report</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       16. AUTOMATED TEST RUNNER MODAL
+       ========================================================================= -->
+  <div id="test-runner-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="test-runner-title">
+    <div class="checkout-modal-window" style="max-width: 820px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-light); padding-bottom: 1rem;">
+        <div>
+          <span class="badge-tag" style="margin-bottom: 0.25rem;">Quality Assurance</span>
+          <h3 id="test-runner-title" style="font-size: 1.35rem; color: var(--color-espresso-950);">In-Browser Automated Test Runner & QA Suite</h3>
+        </div>
+        <button type="button" class="modal-close-btn" aria-label="Close Test Runner">✕</button>
+      </div>
+
+      <!-- Stats Summary -->
+      <div id="test-suite-stats">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Suite Results List -->
+      <div id="test-suite-results" style="max-height: 380px; overflow-y: auto; padding-right: 0.5rem;">
+        <!-- Rendered via JS -->
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-light); padding-top: 1rem;">
+        <button type="button" class="btn-secondary" id="btn-rerun-tests">
+          <span>🔄 Re-run All 25+ Assertions</span>
+        </button>
+        <button type="button" class="btn-primary" id="btn-export-test-report">
+          <span>📑 Export QA Test Report (.MD)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       17. AI LLM CONFIGURATION MODAL
+       ========================================================================= -->
+  <div id="ai-settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ai-settings-title">
+    <div class="checkout-modal-window" style="max-width: 540px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-light); padding-bottom: 1rem;">
+        <h3 id="ai-settings-title" style="font-size: 1.3rem; color: var(--color-espresso-950);">⚙️ AI LLM Engine Configuration</h3>
+        <button type="button" class="modal-close-btn" id="btn-close-ai-settings" aria-label="Close AI Settings">✕</button>
+      </div>
+
+      <form id="ai-settings-form" style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <div class="form-field-group">
+          <label for="ai-provider-select" class="form-label">Active AI Provider</label>
+          <select id="ai-provider-select" class="form-input-text">
+            <option value="local">Local Intelligent Sommelier Engine (Default • Zero API Key)</option>
+            <option value="gemini">Google Gemini 1.5 Flash API (Live Cloud LLM)</option>
+            <option value="openai">OpenAI GPT-4o-mini API</option>
+          </select>
+        </div>
+
+        <div class="form-field-group">
+          <label for="ai-gemini-key" class="form-label">Google Gemini API Key (Optional)</label>
+          <input type="password" id="ai-gemini-key" class="form-input-text" placeholder="AIzaSy..." autocomplete="off" />
+          <span style="font-size: 0.75rem; color: var(--color-text-muted);">Stored securely in browser session. Never shared.</span>
+        </div>
+
+        <div class="form-field-group">
+          <label for="ai-openai-key" class="form-label">OpenAI API Key (Optional)</label>
+          <input type="password" id="ai-openai-key" class="form-input-text" placeholder="sk-proj-..." autocomplete="off" />
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; padding: 0.85rem;">
+          <span>Save AI Configuration</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
